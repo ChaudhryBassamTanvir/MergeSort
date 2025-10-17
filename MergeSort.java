@@ -1,19 +1,56 @@
 public class MergeSort {
 
+public static void Conquere(int arr[], int si,int mid, int ei){
 
-public static void Divide(int arr[], int si, int ei){
+int merger[] = new int [ei-si+1];
+int idx1 = si;
+int idx2=mid+1;
+
+int x=0;
+
+while (idx1<=mid && idx2<=ei) {
+    if (arr[idx1]<=arr[idx2]) {
+        // merger[x]=arr[idx1];
+        // x++; idx1++;
+        
+        merger[x++]=arr[idx1++];
+   
+        
+    }else{
+        merger[x++]= arr[idx2++];
+    }
+
+    
+}
+while (idx2<=ei) {
+            merger[x++]=arr[idx2++];
+
+}
+while (idx1<=mid) {
+            merger[x++]=arr[idx1++];
+
+}
+
+
+for (int i = 0, j=si; i < merger.length; i++,j++) {
+
+    arr[j]=merger[i];
+}
+
+
+
+}
+
+    public static void Divide(int arr[], int si, int ei){
 if (si>=ei) {
     return;
     
 }
-
-
 int mid = si+(ei-si)/2;
 // and (si+ei)/2 problem is si and ei are big values that coz space issue to be safe use above
-
-
 Divide(arr, si, mid);
 Divide(arr, mid+1, ei);
+Conquere(arr, si,mid,ei);
 
 }
 
@@ -28,7 +65,12 @@ Divide(arr, mid+1, ei);
         int n= arr.length;
 
 
+Divide(arr, 0, n-1);
+//print 
 
-
+for (int i = 0; i < n; i++) {
+System.out.print(arr[i]+" ");    
+}
+System.out.println();
     }
 }
